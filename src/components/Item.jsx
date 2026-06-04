@@ -28,10 +28,10 @@ function Item(props) {
             <div className="px-3 py-3">
                 {/* Category & Rating */}
                 <div className="flex items-center justify-between mb-1">
-                    <span className="flex text-[9px] font-bold uppercase tracking-[0.2em] text-gray-400">
+                    <span className="flex text-[9px] font-semibold uppercase tracking-[0.2em] text-gray-600">
                         {props.category || "General"}
-                        <span className="text-gray-200 mx-2">•</span>
-                        <span className="text-[9px] font-bold text-gray-400">
+                        <span className="font-bold text-gray-400 mx-2">•</span>
+                        <span className="text-[9px] font-semibold text-gray-600">
                             In Stock
                         </span>
                     </span>
