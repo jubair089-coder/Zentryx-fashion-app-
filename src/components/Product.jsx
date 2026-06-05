@@ -3,6 +3,7 @@ import { ShopContext } from '../context/ShopContext'
 import { useParams } from 'react-router-dom';
 import BreadCrum from './BreadCrum';
 import ProductDisplay from './ProductDisplay';
+import SimilerProduct from './SimilerProduct';
 import DiscriptionBox from './DiscriptionBox';
 import RelatedProduct from './RelatedProduct';
 
@@ -22,6 +23,7 @@ function Product() {
       <BreadCrum product={product} />
       <ProductDisplay product={product} />
       <DiscriptionBox />
+      <SimilerProduct />
       <RelatedProduct />
     </div>
   )

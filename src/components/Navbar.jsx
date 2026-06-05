@@ -23,7 +23,7 @@ function Navbar() {
         </Link>
 
         {/* Search Bar (Desktop) */}
-        <div className="hidden md:flex items-center w-64 lg:w-80 h-10 bg-gray-50 border border-gray-100 pl-4 pr-3 group focus-within:border-gray-300 transition-all mx-4">
+        <div className="hidden md:flex items-center w-64 lg:w-80 h-10 bg-white-800 border border-gray-300 pl-4 pr-3 group focus-within:border-gray-300 transition-all mx-4">
           <FontAwesomeIcon
             icon={faMagnifyingGlass}
             className="text-gray-300 text-[12px] group-focus-within:text-gray-500 transition-colors"
@@ -33,7 +33,7 @@ function Navbar() {
             placeholder="Search Products..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="flex-1 h-full bg-transparent outline-none px-3 text-[10px] font-medium uppercase tracking-[0.2em] text-gray-700 placeholder-gray-300"
+            className="flex-1 h-full bg-transparent outline-none px-3 text-[10px] font-medium uppercase tracking-[0.2em] text-gray-400 placeholder-gray-400"
           />
           <button className="text-gray-300 hover:text-black transition-colors px-1">
             <FontAwesomeIcon icon={faSliders} className="text-[12px]" />
@@ -50,7 +50,7 @@ function Navbar() {
               >
                 {item}
               </Link>
-              {menu === item && <div className='absolute -bottom-1 left-0 w-full h-[2px] bg-black'></div>}
+              {menu === item && <div className='absolute -bottom-1 left-0 w-full h-[1.3px] bg-black'></div>}
             </li>
           ))}
         </ul>

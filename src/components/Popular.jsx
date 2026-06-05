@@ -1,28 +1,61 @@
-import React from 'react'
-import productsData from '../assets/data'
+import React, { useState, useEffect } from 'react'
 import Item from './Item'
 
-function Popular() {
+function Populer() {
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    //  Data fatching from Fake Store API
+    // ?limit=4 jate fake api store theke 4 te product ase
+    fetch('https://fakestoreapi.com/products?limit=4')
+      .then((res) => res.json())
+      .then((data) => {
+        setProducts(data);
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.error("Error fetching products:", error);
+        setLoading(false);
+      });
+  }, []);
+
+  // Loading
+  if (loading) {
+    return (
+      <div className="text-center py-20 text-gray-400 tracking-widest uppercase text-xs">
+        Loading Populer in Woman...
+      </div>
+    );
+  }
+
   return (
-    <div className="max-w-[1200px] mx-auto px-4 pt-10">
-      {/* Title */}
-      <h2 className='text-[16px] font-light uppercase tracking-[0.4em] text-black mb-3'>
-        POPULAR IN WOMEN
+    <div className="max-w-[1200px] mx-auto px-4 pt-5">
+      {/* Section Title */}
+      <h2 className='text-[16px] uppercase text-center font-light tracking-[0.4em] text-black mb-3'>
+        Similar Products
       </h2>
 
-      {/* Divider */}
-      <div className='w-[60px] h-[1px] bg-black mb-5'></div>
+      {/* Devider */}
+      <div className='w-[60px] h-[1px] bg-black m-auto mb-5'></div>
 
-      {/* Items Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-1">
-        {productsData.map((item, i) => (
+      {/* See More */}
+      <h2 className='text-[14px] text-right font-light capitalize tracking-[0.1em] text-gray-500 mb-2 cursor-pointer hover:text-black transition-colors'>
+        See More
+      </h2>
+
+      {/* Product Grid */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {products.map((item) => (
           <Item
-            key={i}
+            key={item.id}
             id={item.id}
             image={item.image}
-            name={item.name}
-            new_price={item.new_price}
-            old_price={item.old_price}
+            name={item.title}
+            category={item.category}
+            new_price={item.price}
+            old_price={(item.price * 1.2).toFixed(2)}
+            rating={item.rating?.rate}
           />
         ))}
       </div>
@@ -30,4 +63,4 @@ function Popular() {
   )
 }
 
-export default Popular
+export default Populer;

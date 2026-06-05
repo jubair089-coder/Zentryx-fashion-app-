@@ -4,7 +4,7 @@ function DescriptionBox() {
   const [activeTab, setActiveTab] = useState('description');
 
   return (
-    <div className="max-w-7xl mx-auto px-4 md:px-8 mt-12 mb-20">
+    <div className="max-w-7xl mx-auto px-4 md:px-8 mt-8 mb-9">
 
       {/* === Tab Header (Minimalist) === */}
       <div className="flex justify-center md:justify-start gap-12 border-b border-gray-100">

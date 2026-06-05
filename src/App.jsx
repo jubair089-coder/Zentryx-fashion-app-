@@ -10,16 +10,17 @@ import Cart from './components/Cart';
 import SignupLogin from './components/SignupLogin';
 import Signup from './components/Signup';
 import Product from './components/Product';
+import SimilerProduct from './components/SimilerProduct';
 import Checkout from './components/Proceed';
 import Payment from './components/Payment';
 
 // Admin Components
-import AdminLayout from './components/Admin/AdminLayout';
-import AddProduct from './components/Admin/AddProduct';
-import ListProduct from './components/Admin/ListProduct';
-import Dashboard from './components/Admin/Dashboard';
-import InventoryManager from './components/Admin/InventoryManager';
-import Orders from './components/Admin/Orders';
+import AdminLayout from './components/admin/AdminLayout';
+import AddProduct from './components/admin/AddProduct';
+import User from './components/admin/User';
+import Dashboard from './components/admin/Dashboard';
+import InventoryManager from './components/admin/InventoryManager';
+import Orders from './components/admin/Orders';
 
 // Banner Images
 import MensBanner from './assets/mens-banner.png';
@@ -31,31 +32,26 @@ function Layout({ children }) {
   const location = useLocation();
   const path = location.pathname.toLowerCase();
 
-  // যে পাথগুলো দিয়ে ইউআরএল শুরু হলে Navbar এবং Footer দেখাবে না
   const hiddenRoutes = [
     '/cart',
     '/login',
     '/signup',
     '/checkout',
     '/payment',
-    '/product', // ডাইনামিক আইডি হ্যান্ডেল করার জন্য startsWith ব্যবহার হবে
+    '/product',
     '/admin'
   ];
 
-  // চেক করা হচ্ছে বর্তমান পাথটি উপরের কোনো স্ট্রিং দিয়ে শুরু হয়েছে কি না
   const shouldHide = hiddenRoutes.some(route => path.startsWith(route));
 
   return (
     <>
-      {/* যদি shouldHide false হয় তবেই Navbar দেখাবে */}
       {!shouldHide && <Navbar />}
 
-      {/* Navbar ফিক্সড থাকলে কন্টেন্ট যেন নিচে না ঢাকা পড়ে তাই 'pt' (padding-top) ব্যবহার করা ভালো */}
       <main className={!shouldHide ? "pt-20 min-h-screen" : "min-h-screen"}>
         {children}
       </main>
 
-      {/* যদি shouldHide false হয় তবেই Footer দেখাবে */}
       {!shouldHide && <Footer />}
     </>
   );
@@ -87,7 +83,7 @@ function App() {
             <Route index element={<Dashboard />} />
             <Route path="dashboard" element={<Dashboard />} />
             <Route path="addproduct" element={<AddProduct />} />
-            <Route path="listproduct" element={<ListProduct />} />
+            <Route path="user" element={<User />} />
             <Route path="inventorymanager" element={<InventoryManager />} />
             <Route path="orders" element={<Orders />} />
           </Route>

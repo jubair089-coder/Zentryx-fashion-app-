@@ -73,6 +73,9 @@ app.post('/api/addproduct', async (req, res) => {
     if (error) return res.status(500).json({ error: error.message });
     res.json({ success: true, message: "Product added successfully!" });
 });
+// app.post('producut', (req, res) => {
+//     req.bodY()
+// })
 
 app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);

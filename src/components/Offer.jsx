@@ -3,7 +3,7 @@ import backgroundImage from '../assets/hero-3.png'
 
 function Offer() {
     return (
-        <div className='relative w-full h-[500px] bg-cover bg-center my-20' style={{ backgroundImage: `url(${backgroundImage})` }}>
+        <div className='relative w-full h-[500px] bg-cover bg-center my-2' style={{ backgroundImage: `url(${backgroundImage})` }}>
             {/* Overlay */}
             <div className="absolute inset-0 bg-black/20"></div>
 
